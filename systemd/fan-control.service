@@ -1,0 +1,18 @@
+[Unit]
+Description=PWM Fan Control - CM3588 / Foxconn PVA080F12H
+Documentation=file:///opt/fan-control/docs/README.md
+After=multi-user.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/opt/fan-control/fan_control.sh
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=fan-control
+
+[Install]
+WantedBy=multi-user.target
